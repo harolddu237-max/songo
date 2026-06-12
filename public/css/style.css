@@ -1,0 +1,158 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+    --bg: #1a1a2e;
+    --surface: #16213e;
+    --card: #0f3460;
+    --accent: #e94560;
+    --gold: #f5a623;
+    --text: #eaeaea;
+    --text-muted: #a0a0b0;
+    --nord-color: #4fc3f7;
+    --sud-color: #ef9a9a;
+    --radius: 12px;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* ── Écrans ── */
+.ecran { display: none; width: 100%; max-width: 900px; padding: 20px; }
+.ecran.actif { display: flex; flex-direction: column; align-items: center; }
+
+/* ── Hero ── */
+.hero {
+    text-align: center;
+    padding: 60px 20px 40px;
+}
+.hero h1 {
+    font-size: 3.5rem;
+    color: var(--gold);
+    letter-spacing: 4px;
+    margin-bottom: 12px;
+}
+.hero p { font-size: 1.1rem; color: var(--text-muted); }
+
+/* ── Mode cards ── */
+.mode-cards {
+    display: flex;
+    gap: 24px;
+    justify-content: center;
+    flex-wrap: wrap;
+    padding: 20px;
+}
+.mode-card {
+    background: var(--card);
+    border: 2px solid transparent;
+    border-radius: var(--radius);
+    padding: 32px 28px;
+    cursor: pointer;
+    transition: border-color .25s, transform .2s;
+    width: 200px;
+    text-align: center;
+}
+.mode-card:hover { border-color: var(--gold); transform: translateY(-4px); }
+.mode-card .icon { font-size: 2.5rem; margin-bottom: 12px; }
+.mode-card h3 { font-size: 1rem; color: var(--text); margin-bottom: 6px; }
+.mode-card p  { font-size: .82rem; color: var(--text-muted); }
+
+/* ── Form card ── */
+.form-card {
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+    max-width: 400px;
+    margin-top: 60px;
+    text-align: center;
+}
+.form-card h2 { color: var(--gold); font-size: 1.5rem; }
+.form-card p  { color: var(--text-muted); font-size: .95rem; }
+
+input[type="text"] {
+    background: var(--card);
+    border: 1px solid rgba(255,255,255,.15);
+    border-radius: 8px;
+    color: var(--text);
+    font-size: 1rem;
+    padding: 12px 16px;
+    outline: none;
+    transition: border-color .2s;
+}
+input[type="text"]:focus { border-color: var(--gold); }
+
+/* ── Code salle ── */
+.code-salle {
+    font-size: 2.5rem;
+    font-weight: 700;
+    letter-spacing: 8px;
+    color: var(--gold);
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 16px 24px;
+}
+
+/* ── Spinner ── */
+.spinner {
+    width: 40px; height: 40px;
+    border: 3px solid rgba(255,255,255,.1);
+    border-top-color: var(--gold);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 10px auto;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── Nav jeu ── */
+.game-nav {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    margin-bottom: 16px;
+}
+.logo { font-size: 1.3rem; font-weight: 700; color: var(--gold); letter-spacing: 2px; }
+
+/* ── Scoreboard ── */
+.scoreboard {
+    display: flex;
+    gap: 32px;
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: 16px 40px;
+    align-items: center;
+    margin-bottom: 16px;
+}
+.score-item { text-align: center; }
+.score-item .name    { font-size: .85rem; color: var(--text-muted); margin-bottom: 4px; }
+.score-item .score   { font-size: 2rem; font-weight: 700; }
+.score-item .objectif{ font-size: .75rem; color: var(--text-muted); }
+.score-item.nord .score { color: var(--nord-color); }
+.score-item.sud  .score { color: var(--sud-color); }
+.score-item.vs          { font-size: 1.2rem; color: var(--text-muted); }
+
+/* ── Indicateur de tour ── */
+.turn-indicator {
+    font-size: .95rem;
+    padding: 8px 24px;
+    border-radius: 30px;
+    background: var(--card);
+    border: 1px solid var(--text-muted);
+    margin-bottom: 16px;
+    transition: all .3s;
+}
+.turn-indicator.nord { border-color: var(--nord-color); color: var(--nord-color); }
+.turn-indicator.sud  { border-color: var(--sud-color);  color: var(--sud-color); }
+
+/* ──

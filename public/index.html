@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Songho — Jeu traditionnel</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ── Écran d'accueil ── -->
+<div id="ecran-accueil" class="ecran actif">
+    <div class="hero">
+        <h1>🌾 SONGHO</h1>
+        <p>Le jeu de stratégie traditionnel camerounais</p>
+    </div>
+
+    <div class="mode-cards">
+        <div class="mode-card" onclick="afficherEcran('ecran-creer', 'humain')">
+            <div class="icon">👥</div>
+            <h3>2 Joueurs en ligne</h3>
+            <p>Créez une salle et invitez un ami</p>
+        </div>
+        <div class="mode-card" onclick="afficherEcran('ecran-creer', 'ia')">
+            <div class="icon">🤖</div>
+            <h3>Contre l'IA</h3>
+            <p>Affrontez l'intelligence artificielle</p>
+        </div>
+        <div class="mode-card" onclick="afficherEcran('ecran-rejoindre')">
+            <div class="icon">🔗</div>
+            <h3>Rejoindre</h3>
+            <p>Rejoignez une partie avec un code</p>
+        </div>
+    </div>
+</div>
+
+<!-- ── Écran créer une salle ── -->
+<div id="ecran-creer" class="ecran">
+    <div class="form-card">
+        <h2>Nouvelle partie</h2>
+        <input type="text" id="input-nom-creer" placeholder="Votre nom" maxlength="20">
+        <button class="btn btn-primary" onclick="creerSalle()">Créer la salle</button>
+        <button class="btn btn-secondary" onclick="afficherEcran('ecran-accueil')">Retour</button>
+    </div>
+</div>
+
+<!-- ── Écran rejoindre une salle ── -->
+<div id="ecran-rejoindre" class="ecran">
+    <div class="form-card">
+        <h2>Rejoindre une partie</h2>
+        <input type="text" id="input-nom-rejoindre" placeholder="Votre nom" maxlength="20">
+        <input type="text" id="input-code" placeholder="Code de la salle (ex: AB12CD)" maxlength="6">
+        <button class="btn btn-primary" onclick="rejoindreSalle()">Rejoindre</button>
+        <button class="btn btn-secondary" onclick="afficherEcran('ecran-accueil')">Retour</button>
+    </div>
+</div>
+
+<!-- ── Écran attente ── -->
+<div id="ecran-attente" class="ecran">
+    <div class="form-card">
+        <h2>En attente d'un adversaire...</h2>
+        <p>Partagez ce code à votre ami :</p>
+        <div class="code-salle" id="affichage-code">------</div>
+        <div class="spinner"></div>
+        <button class="btn btn-secondary" onclick="afficherEcran('ecran-accueil')">Annuler</button>
+    </div>
+</div>
+
+<!-- ── Écran de jeu ── -->
+<div id="ecran-jeu" class="ecran">
+
+    <nav class="game-nav">
+        <span class="logo">🌾 SONGHO</span>
+        <button class="btn btn-secondary" onclick="quitterPartie()">Quitter</button>
+    </nav>
+
+    <div class="scoreboard">
+        <div class="score-item nord">
+            <div class="name" id="nom-nord">Nord</div>
+            <div class="score" id="score-nord">0</div>
+            <div class="objectif">/ 40</div>
+        </div>
+        <div class="score-item vs">VS</div>
+        <div class="score-item sud">
+            <div class="name" id="nom-sud">Sud</div>
+            <div class="score" id="score-sud">0</div>
+            <div class="objectif">/ 40</div>
+        </div>
+    </div>
+
+    <div id="tour-indicator" class="turn-indicator">En attente...</div>
+
+    <div id="canvas-container">
+        <canvas id="gameCanvas"></canvas>
+    </div>
+
+    <div id="message-jeu" class="message-jeu"></div>
+
+</div>
+
+<!-- ── Modal fin de partie ── -->
+<div id="modal-fin" class="modal-overlay">
+    <div class="modal">
+        <h2 id="modal-titre">Fin de partie !</h2>
+        <p id="modal-message"></p>
+        <button class="btn btn-primary" onclick="nouvellePartie()">Rejouer</button>
+        <button class="btn btn-secondary" onclick="afficherEcran('ecran-accueil')">Accueil</button>
+    </div>
+</div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="js/render.js" defer></script>
+<script src="js/client.js" defer></script>
+</body>
+</html>
